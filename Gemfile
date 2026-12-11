@@ -5,7 +5,7 @@ source 'https://rubygems.org'
 ruby '3.3.14'
 
 gem 'bootsnap', require: false
-gem 'pg', '~> 1.1'
+gem 'pg', '~> 1.7'
 gem 'puma', '>= 5.0'
 gem 'rails', '~> 8.1.2'
 gem 'tzinfo-data', platforms: %i[windows jruby]
@@ -17,7 +17,7 @@ gem 'devise-jwt', '~> 0.13'
 gem 'pundit', '~> 2.5'
 
 # Multi-tenancy
-gem 'acts_as_tenant', '~> 2.2'
+gem 'acts_as_tenant', '~> 2.3'
 
 # API
 gem 'jsonapi-serializer', '~> 2.2'
@@ -25,7 +25,7 @@ gem 'rack-attack', '~> 6.8'
 gem 'rack-cors', '~> 3.0'
 
 # Error Monitoring (enabled only when SENTRY_DSN is set)
-gem 'sentry-rails', '~> 7.2'
+gem 'sentry-rails', '~> 7.3'
 gem 'sentry-ruby', '~> 7.1'
 
 # i18n (bs + en)
