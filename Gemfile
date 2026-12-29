@@ -49,7 +49,8 @@ gem 'fx', '~> 0.13'
 gem 'paper_trail', '~> 17.0'
 
 # Active Storage variants
-gem 'image_processing', '~> 1.2'
+gem 'image_processing', '~> 2.0', '>= 2.0.3'
+gem 'ruby-vips', require: false # image_processing 2 no longer brings it in
 
 # Deployment
 gem 'kamal', require: false
