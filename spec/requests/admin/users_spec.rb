@@ -19,6 +19,13 @@ RSpec.describe 'Admin users API' do
       expect(User.find_by!(email: 'novi@example.com').platform_role).to be_nil
     end
 
+    it 'cannot grant platform roles through update' do
+      account = create(:user)
+      patch api_v1_admin_user_path(account), params: { user: { full_name: 'Novo Ime', platform_role: 'moderator' } }.to_json, headers: headers
+      expect(json['data']).to include('full_name' => 'Novo Ime', 'platform_role' => nil)
+      expect(account.reload.platform_role).to be_nil
+    end
+
     it 'cannot edit a super admin' do
       admin = create(:user, :super_admin)
       patch api_v1_admin_user_path(admin), params: { user: { full_name: 'Hacked' } }.to_json, headers: headers

@@ -10,7 +10,8 @@ module Rack
     end
 
     throttle('api/ip', limit: 600, period: 5.minutes) do |req|
-      req.ip if req.path.start_with?('/api/')
+      # Not req.ip: Rack does not know about config.action_dispatch.trusted_proxies.
+      ActionDispatch::Request.new(req.env).remote_ip if req.path.start_with?('/api/')
     end
 
     throttle('auth/sign_in/email', limit: 10, period: 15.minutes) do |req|

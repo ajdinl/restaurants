@@ -58,6 +58,10 @@ module RestaurantsApp
 
     config.middleware.use Rack::Attack
 
+    # api_only leaves this middleware out, so config/initializers/content_security_policy.rb would have no effect.
+    # Placed before ShowExceptions so error responses (404, 429, 500) carry the header too.
+    config.middleware.insert_before ActionDispatch::ShowExceptions, ActionDispatch::ContentSecurityPolicy::Middleware
+
     config.generators do |g|
       g.orm :active_record, primary_key_type: :uuid
       g.test_framework :rspec, fixture: false, view_specs: false, helper_specs: false, routing_specs: false

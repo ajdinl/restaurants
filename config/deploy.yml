@@ -23,6 +23,9 @@ servers:
 # proxy:
 #   ssl: true
 #   host: app.example.com
+#   # Behind Cloudflare: keep its X-Forwarded-For, otherwise every visitor shares Cloudflare's IP in the rate limits.
+#   # Only safe when the server's firewall accepts web traffic from Cloudflare alone.
+#   forward_headers: true
 
 # Where you keep your container images.
 registry:
