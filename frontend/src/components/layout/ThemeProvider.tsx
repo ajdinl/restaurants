@@ -1,11 +1,20 @@
 'use client';
 
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
+export function ThemeProvider({ nonce, children }: { nonce?: string; children: ReactNode }) {
+    // The browser keeps the CSP of the first page load, while later server renders bring new nonces.
+    const [pageNonce] = useState(nonce);
+
     return (
-        <NextThemesProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <NextThemesProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+            nonce={pageNonce}
+        >
             {children}
         </NextThemesProvider>
     );

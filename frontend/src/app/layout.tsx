@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
+import { headers } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
@@ -25,13 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
     const locale = await getLocale();
+    const nonce = (await headers()).get('x-nonce') ?? undefined;
 
     return (
         // next-themes sets the class before hydration, which React would otherwise flag.
         <html lang={locale} className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
             <body className="min-h-screen">
                 <NextIntlClientProvider>
-                    <ThemeProvider>{children}</ThemeProvider>
+                    <ThemeProvider nonce={nonce}>{children}</ThemeProvider>
                 </NextIntlClientProvider>
             </body>
         </html>

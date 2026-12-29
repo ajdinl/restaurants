@@ -11,7 +11,8 @@ The Rails API (`../`, port 3001) issues a JWT on sign-in. This app acts as a bac
 - `src/lib/api.ts` (server-only) adds the token, the UI language (`Accept-Language`) and the client IP
   (`X-Forwarded-For`, used by the API's rate limits) to every request.
 - An expired or revoked token sends the user to `/session/expired`, which clears the cookie.
-- `src/proxy.ts` only checks that the cookie exists. Authorization is always decided by the API.
+- `src/proxy.ts` sets the Content-Security-Policy (`src/lib/csp.ts`, a nonce per request) and only checks that the
+  cookie exists. Authorization is always decided by the API.
   `src/lib/permissions.ts` mirrors the API policies just to hide actions the user cannot take.
 
 ## Setup
@@ -37,10 +38,11 @@ From the repo root, `bin/dev` starts the API, the job worker and this app togeth
 
 ## Environment
 
-| Variable                                | Purpose                                              |
-| --------------------------------------- | ---------------------------------------------------- |
-| `API_URL`                               | Rails API base URL (default `http://localhost:3001`) |
-| `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | Error monitoring (server / browser). Off when empty  |
+| Variable                                | Purpose                                                     |
+| --------------------------------------- | ----------------------------------------------------------- |
+| `API_URL`                               | Rails API base URL (default `http://localhost:3001`)        |
+| `MEDIA_ORIGINS`                         | Origins uploaded photos load from (CSP). Default: `API_URL` |
+| `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | Error monitoring (server / browser). Off when empty         |
 
 ## Design
 

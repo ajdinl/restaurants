@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { PUBLIC_PATHS, SESSION_COOKIE } from '@/lib/constants';
+import { contentSecurityPolicy } from '@/lib/csp';
 
-// Optimistic check only: it looks for the cookie, the API decides whether the token is valid.
+// Sets the CSP and does an optimistic session check: it looks for the cookie, the API decides whether the token is valid.
 export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;
     const hasSession = request.cookies.has(SESSION_COOKIE);
@@ -13,7 +14,17 @@ export function proxy(request: NextRequest) {
     if (hasSession && pathname === '/login') {
         return NextResponse.redirect(new URL('/', request.url));
     }
-    return NextResponse.next();
+
+    // Next.js reads the nonce from the request's CSP header and puts it on its own scripts.
+    const nonce = btoa(crypto.randomUUID());
+    const policy = contentSecurityPolicy(nonce);
+    const headers = new Headers(request.headers);
+    headers.set('x-nonce', nonce);
+    headers.set('Content-Security-Policy', policy);
+
+    const response = NextResponse.next({ request: { headers } });
+    response.headers.set('Content-Security-Policy', policy);
+    return response;
 }
 
 export const config = {

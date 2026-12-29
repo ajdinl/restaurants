@@ -117,10 +117,11 @@ Max ~5 lines per action. No business logic, no queries beyond loading the record
 - Load child records through their parent (`@restaurant.memberships.find(id)`), never `Model.find(id)` on tenant-crossing data.
 - Separate create/update params when create needs fields update must not allow (e.g. `password`).
 - Never hardcode secrets or ENV fallbacks for production. Seeds create no default passwords in production.
-- API CSP is `default-src 'none'; frame-ancestors 'none'`. CORS allows only `FRONTEND_URL`.
+- API CSP is `default-src 'none'; frame-ancestors 'none'`. The frontend's is nonce-based (`frontend/src/lib/csp.ts`). CORS allows only `FRONTEND_URL`.
 - Devise: lockable (10 attempts, 15 min), paranoid mode, min 10-char passwords. Sign-in and password reset are rate
   limited per IP (`rate_limit`) and per email (Rack::Attack, `config/initializers/rack_attack.rb`).
 - Production must run Next.js behind a proxy that appends `X-Forwarded-For`; per-IP rate limits depend on it.
+  Cloudflare's ranges are trusted proxies (`config/initializers/trusted_proxies.rb`). Use `request.remote_ip`, never `req.ip`.
 - Treat blank ENV values as unset (`ENV['X'].presence`), raising in production when a required one is missing.
 - Brakeman and bundler-audit must be clean.
 
